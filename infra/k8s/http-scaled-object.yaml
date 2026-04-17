@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: objective-liskov-b89ef86367-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-0d49e0-coll-e391fd62e617436883dd8e7160a73fc1/ # e.g. /infallible-naveen-... objective-liskov-b89ef86367/
+  scaleTargetRef:
+    name: objective-liskov-b89ef86367-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: objective-liskov-b89ef86367-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
